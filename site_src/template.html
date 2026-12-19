@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>宋浩《高等数学》知识点拆解 · 定积分 → 无穷级数</title>
+<!--__KATEX_CSS__-->
+<style>:root{
+  --bg:#05010f; --card:rgba(13,7,36,.82); --ink:#e9e6ff; --muted:#8f88c2;
+  --cy:#00f0ff; --mg:#ff2bd6; --yl:#ffe600; --pp:#8a4bff; --gr:#39ff88;
+  --line:rgba(0,240,255,.22); --line2:rgba(138,75,255,.22);
+  --soft:rgba(0,240,255,.06); --radius:14px;
+  --mono:"JetBrains Mono","SF Mono","Cascadia Code",Consolas,"Courier New",monospace;
+  --disp:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:#05010f}
+body{margin:0;background:transparent;color:var(--ink);font-family:var(--disp);font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased;min-height:100vh}
+/* ===== 赛博背景：星云 + 透视霓虹网格 ===== */
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:
+  radial-gradient(900px 520px at 10% -8%,rgba(122,43,255,.38),transparent 62%),
+  radial-gradient(820px 520px at 96% 4%,rgba(255,43,214,.24),transparent 62%),
+  radial-gradient(760px 520px at 50% 112%,rgba(0,240,255,.20),transparent 62%),
+  linear-gradient(180deg,#05010f 0%,#090220 48%,#05010f 100%)}
+body::after{content:"";position:fixed;left:-40%;right:-40%;bottom:-30vh;height:72vh;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(rgba(0,240,255,.32) 1px,transparent 1px),linear-gradient(90deg,rgba(255,43,214,.26) 1px,transparent 1px);
+  background-size:64px 46px;transform:perspective(430px) rotateX(63deg);transform-origin:50% 100%;
+  -webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.95),transparent 88%);mask-image:linear-gradient(to top,rgba(0,0,0,.95),transparent 88%);
+  animation:gridmove 3.4s linear infinite}
+@keyframes gridmove{from{background-position:0 0,0 0}to{background-position:0 46px,0 0}}
+.fx-scan{position:fixed;inset:0;z-index:900;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.032) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
+.fx-scan::after{content:"";position:absolute;left:0;right:0;top:-20%;height:150px;background:linear-gradient(180deg,transparent,rgba(0,240,255,.07),transparent);animation:scanmove 6.5s linear infinite}
+@keyframes scanmove{0%{top:-20%}100%{top:120%}}
+
+h1,h2,h3,h4,.serif{font-family:var(--disp);font-weight:900}
+a{color:var(--cy);text-decoration:none}
+button{font-family:inherit}
+::selection{background:var(--mg);color:#fff}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#070218}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--cy),var(--pp));border-radius:6px;border:2px solid #070218}
+::-webkit-scrollbar-thumb:hover{background:var(--mg)}
+
+/* ===== 顶栏 ===== */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(6,2,20,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink);display:flex;align-items:center;gap:18px;padding:0 22px;height:64px;box-shadow:0 4px 34px rgba(0,240,255,.16)}
+.topbar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,var(--cy),var(--mg),var(--pp),var(--yl),var(--cy));background-size:300% 100%;animation:hueflow 5s linear infinite;box-shadow:0 0 14px rgba(0,240,255,.8)}
+@keyframes hueflow{to{background-position:300% 0}}
+.brand{display:flex;align-items:center;gap:11px;cursor:pointer;flex:0 0 auto;user-select:none}
+.brand-mark{width:36px;height:36px;background:linear-gradient(135deg,var(--cy),var(--pp) 52%,var(--mg));color:#05010f;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-weight:900;font-size:22px;line-height:1;clip-path:polygon(22% 0,100% 0,100% 78%,78% 100%,0 100%,0 22%);box-shadow:0 0 18px rgba(0,240,255,.6);animation:flicker 7s infinite}
+@keyframes flicker{0%,18%,21%,24%,55%,58%,100%{opacity:1}19.5%,22.5%,56.5%{opacity:.5}}
+.brand-txt{font-weight:900;font-size:17px;letter-spacing:1.5px;white-space:nowrap;color:#fff;text-shadow:0 0 12px rgba(0,240,255,.75)}
+.brand-sub{font-family:var(--mono);font-size:10.5px;color:var(--cy);letter-spacing:2.4px;display:block;margin-top:-3px;opacity:.9}
+.searchwrap{position:relative;flex:1 1 auto;max-width:560px;margin-left:6px}
+.searchwrap input{width:100%;height:38px;border-radius:0;border:1px solid rgba(0,240,255,.35);background:rgba(0,240,255,.05);color:#fff;padding:0 40px 0 16px;font-size:14px;outline:none;transition:.2s;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.searchwrap input::placeholder{color:rgba(160,170,230,.6)}
+.searchwrap input:focus{background:rgba(0,240,255,.1);border-color:var(--cy);box-shadow:0 0 22px rgba(0,240,255,.3)}
+.search-ico{position:absolute;right:14px;top:50%;transform:translateY(-50%);line-height:1;color:var(--cy);opacity:.9;font-size:16px;pointer-events:none}
+.search-results{position:absolute;top:46px;left:0;right:0;background:#0c0528;color:var(--ink);border-radius:0;box-shadow:0 22px 60px rgba(0,0,0,.7),0 0 30px rgba(0,240,255,.2);max-height:66vh;overflow:auto;display:none;border:1px solid rgba(0,240,255,.5)}
+.search-results.open{display:block}
+.sr-item{display:block;padding:11px 16px;border-bottom:1px solid rgba(138,75,255,.22);cursor:pointer}
+.sr-item:last-child{border-bottom:none}
+.sr-item:hover{background:rgba(0,240,255,.09)}
+.sr-path{font-family:var(--mono);font-size:11px;color:var(--cy);letter-spacing:.3px;opacity:.85}
+.sr-title{font-weight:800;font-size:14.5px;margin:1px 0;color:#fff}
+.sr-snip{font-size:12.5px;color:#a7a1d4;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sr-empty{padding:18px;color:var(--muted);font-size:13.5px;text-align:center}
+.top-prog{flex:0 0 auto;display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:#b9b3e6;white-space:nowrap}
+.top-prog b{font-size:16px;color:var(--yl);font-weight:800;text-shadow:0 0 10px rgba(255,230,0,.65)}
+.topbar .btn-ghost{flex:0 0 auto;border:1px solid rgba(255,43,214,.55);background:rgba(255,43,214,.08);color:#ffd4f5;border-radius:0;height:32px;padding:0 14px;font-size:12.5px;cursor:pointer;transition:.2s;white-space:nowrap;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.topbar .btn-ghost:hover{background:rgba(255,43,214,.24);color:#fff;box-shadow:0 0 16px rgba(255,43,214,.45)}
+
+/* ===== 布局 ===== */
+.layout{display:grid;grid-template-columns:262px minmax(0,1fr);max-width:1360px;margin:0 auto;align-items:start}
+.sidebar{position:sticky;top:64px;height:calc(100vh - 64px);overflow:auto;padding:22px 16px 40px 22px;border-right:1px solid rgba(0,240,255,.14);background:linear-gradient(180deg,rgba(8,3,26,.55),rgba(8,3,26,.15))}
+.side-title{font-family:var(--mono);font-size:10.5px;letter-spacing:2.2px;color:var(--cy);opacity:.75;margin:4px 0 10px 6px;text-transform:uppercase}
+.side-link{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:4px;cursor:pointer;color:#cfc9f5;font-size:14px;transition:.15s;margin-bottom:2px;border:1px solid transparent}
+.side-link:hover{background:rgba(0,240,255,.08);color:#fff}
+.side-link.active{background:linear-gradient(90deg,rgba(0,240,255,.22),rgba(255,43,214,.1));color:#fff;border-color:rgba(0,240,255,.35);box-shadow:inset 3px 0 0 var(--cy),0 0 18px rgba(0,240,255,.14)}
+.side-link.active .sp-num{color:var(--yl)}
+.side-link .ic{width:20px;text-align:center;font-size:14px;color:var(--cy);opacity:.95}
+.side-chapters{margin-top:6px}
+.side-ch{padding:8px 10px 9px;border-radius:4px;cursor:pointer;margin-bottom:3px;transition:.15s;display:block;color:#cfc9f5;border:1px solid transparent}
+.side-ch:hover{background:rgba(0,240,255,.07);color:#fff}
+.side-ch.active{background:linear-gradient(90deg,rgba(0,240,255,.2),rgba(255,43,214,.1));color:#fff;border-color:rgba(0,240,255,.35);box-shadow:inset 3px 0 0 var(--mg),0 0 18px rgba(255,43,214,.12)}
+.side-ch-row{display:flex;align-items:baseline;gap:8px}
+.sp-num{font-family:var(--mono);font-size:11px;color:var(--mg);font-weight:800;letter-spacing:.5px;flex:0 0 auto}
+.side-ch.active .sp-num{color:var(--yl)}
+.sp-name{font-size:13.8px;font-weight:600;line-height:1.4}
+.sp-meta{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-top:4px;padding-left:2px}
+.side-ch.active .sp-meta{color:rgba(255,255,255,.72)}
+.sp-bar{height:3px;background:rgba(255,255,255,.08);border-radius:2px;margin-top:5px;overflow:hidden}
+.side-ch.active .sp-bar{background:rgba(255,255,255,.14)}
+.sp-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cy),var(--mg));border-radius:2px;box-shadow:0 0 8px rgba(0,240,255,.7)}
+.side-div{height:1px;background:linear-gradient(90deg,transparent,rgba(0,240,255,.4),transparent);margin:14px 6px}
+.side-tip{margin:18px 6px 0;padding:12px;border-radius:4px;background:rgba(122,43,255,.14);border:1px solid rgba(138,75,255,.35);font-size:12px;color:#b6afdf;line-height:1.65}
+.side-tip b{color:var(--cy)}
+
+/* ===== 主区 ===== */
+.main{min-width:0;padding:30px 42px 90px}
+.crumb{font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:10px;letter-spacing:.4px}
+.crumb a{cursor:pointer;color:var(--cy)}
+.crumb span{opacity:.6;margin:0 6px}
+
+/* 首页 */
+.hero{position:relative;overflow:hidden;border-radius:0;clip-path:polygon(0 0,calc(100% - 36px) 0,100% 36px,100% 100%,36px 100%,0 calc(100% - 36px));
+  background:radial-gradient(720px 320px at 86% -4%,rgba(255,43,214,.36),transparent 60%),radial-gradient(620px 340px at 0% 104%,rgba(0,240,255,.26),transparent 60%),linear-gradient(135deg,rgba(17,8,52,.96) 0%,rgba(26,8,68,.96) 55%,rgba(44,6,78,.96) 100%);
+  color:#f4f1ff;padding:44px 46px 40px;display:flex;gap:28px;align-items:center;border:1px solid rgba(0,240,255,.42);
+  filter:drop-shadow(0 0 26px rgba(0,240,255,.22)) drop-shadow(0 0 60px rgba(255,43,214,.14))}
+.hero::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--cy),var(--mg),var(--yl));box-shadow:0 0 18px var(--cy)}
+.hero::after{content:"∫";position:absolute;right:104px;bottom:-96px;font-family:Georgia,serif;font-size:330px;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(0,240,255,.28);text-shadow:0 0 46px rgba(0,240,255,.28);pointer-events:none;transform:rotate(-8deg)}
+.hero-main{flex:1 1 auto;position:relative;z-index:1;min-width:0}
+.hero-kicker{font-family:var(--mono);font-size:12px;letter-spacing:2.5px;color:var(--cy);margin-bottom:12px;text-shadow:0 0 10px rgba(0,240,255,.5)}
+.hero-kicker::before{content:"// ";color:var(--mg)}
+.hero h1{margin:0;font-size:40px;line-height:1.22;font-weight:900;letter-spacing:1.5px;color:#fff;text-shadow:0 0 20px rgba(0,240,255,.45);animation:glitchtext 6s infinite}
+@keyframes glitchtext{0%,91%,100%{text-shadow:0 0 20px rgba(0,240,255,.45)}92.5%{text-shadow:-3px 0 0 rgba(255,43,214,.9),3px 0 0 rgba(0,240,255,.9),0 0 24px rgba(0,240,255,.6)}94%{text-shadow:3px 0 0 rgba(255,43,214,.9),-3px 0 0 rgba(0,240,255,.9),0 0 24px rgba(0,240,255,.6)}96%{text-shadow:0 0 20px rgba(0,240,255,.45)}}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--cy),var(--mg) 55%,var(--yl));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px rgba(255,43,214,.55))}
+.hero-sub{margin-top:14px;font-size:14px;line-height:1.8;color:#c9c2ee;max-width:580px}
+.hero-stats{display:flex;gap:30px;margin-top:26px;flex-wrap:wrap}
+.hstat .n{font-family:var(--mono);font-size:30px;font-weight:800;color:var(--cy);line-height:1.1;text-shadow:0 0 16px rgba(0,240,255,.75)}
+.hstat:nth-child(2n) .n{color:var(--mg);text-shadow:0 0 16px rgba(255,43,214,.7)}
+.hstat:nth-child(3) .n{color:var(--yl);text-shadow:0 0 16px rgba(255,230,0,.65)}
+.hstat .l{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:2px;margin-top:3px}
+.hero-ring{flex:0 0 auto;position:relative;z-index:1;width:156px;height:156px;display:flex;align-items:center;justify-content:center}
+.hero-ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.hero-ring svg circle:last-child{filter:drop-shadow(0 0 6px #00f0ff)}
+.hero-ring .ring-txt{text-align:center}
+.hero-ring .ring-txt b{display:block;font-family:var(--mono);font-size:30px;color:var(--yl);line-height:1.1;text-shadow:0 0 16px rgba(255,230,0,.7)}
+.hero-ring .ring-txt span{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:2px}
+.hero-actions{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:7px;border-radius:0;padding:10px 22px;font-size:13.5px;font-weight:800;cursor:pointer;border:none;transition:.2s;line-height:1.4;letter-spacing:.5px;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.btn-gold{background:linear-gradient(90deg,var(--cy),var(--mg));color:#05010f;box-shadow:0 0 20px rgba(0,240,255,.45)}
+.btn-gold:hover{filter:brightness(1.18);transform:translateY(-1px);box-shadow:0 0 30px rgba(255,43,214,.6)}
+.btn-line{background:rgba(0,240,255,.06);color:var(--cy);border:1px solid rgba(0,240,255,.55)}
+.btn-line:hover{background:rgba(0,240,255,.16);color:#fff;box-shadow:0 0 20px rgba(0,240,255,.35)}
+.btn-green{background:linear-gradient(90deg,var(--mg),var(--pp));color:#fff;box-shadow:0 0 18px rgba(255,43,214,.4)}
+.btn-green:hover{filter:brightness(1.15);box-shadow:0 0 26px rgba(255,43,214,.55)}
+.btn-soft{background:rgba(138,75,255,.16);color:#dcd5ff;border:1px solid rgba(138,75,255,.5)}
+.btn-soft:hover{background:rgba(138,75,255,.32);color:#fff;box-shadow:0 0 16px rgba(138,75,255,.4)}
+
+.home-sec{margin-top:40px}
+.home-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px}
+.home-sec-head h2{margin:0;font-size:22px;letter-spacing:1px;color:#fff}
+.home-sec-head h2::before{content:"▍";color:var(--cy);margin-right:4px;text-shadow:0 0 12px var(--cy)}
+.home-sec-head span{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.ch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.ch-card{position:relative;background:linear-gradient(160deg,rgba(20,10,54,.9),rgba(10,5,28,.9));border:1px solid rgba(0,240,255,.22);border-radius:0;clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,0 100%);padding:20px 20px 18px;cursor:pointer;transition:.22s;overflow:hidden;display:block;color:var(--ink)}
+.ch-card:hover{transform:translateY(-4px);border-color:var(--cy);filter:drop-shadow(0 0 16px rgba(0,240,255,.45))}
+.ch-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--cy),var(--mg));box-shadow:0 0 12px rgba(0,240,255,.6)}
+.ch-card::after{content:"";position:absolute;top:0;left:-90%;width:55%;height:100%;background:linear-gradient(100deg,transparent,rgba(0,240,255,.16),transparent);transform:skewX(-22deg);transition:left .55s ease;pointer-events:none}
+.ch-card:hover::after{left:140%}
+.ch-card .chnum{position:absolute;right:16px;top:2px;font-family:var(--mono);font-size:66px;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(0,240,255,.3);font-weight:800;pointer-events:none}
+.ch-card:hover .chnum{-webkit-text-stroke-color:rgba(255,43,214,.55)}
+.ch-card h3{margin:0 0 4px;font-size:19.5px;line-height:1.35;padding-right:30px;color:#fff}
+.ch-card .chsub{font-size:12.5px;color:var(--muted);margin-bottom:12px}
+.ch-card .chmeta{display:flex;gap:14px;font-size:12px;color:#9a94c9;margin-bottom:10px}
+.ch-card .chmeta b{color:var(--cy);font-weight:800;font-family:var(--mono)}
+.ch-card .bar{height:5px;background:rgba(255,255,255,.08);border-radius:0;overflow:hidden}
+.ch-card .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cy),var(--mg));box-shadow:0 0 8px rgba(0,240,255,.7)}
+.ch-card .pct{font-family:var(--mono);font-size:11.5px;color:var(--cy);margin-top:5px;text-align:right}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.flow-item{background:linear-gradient(160deg,rgba(20,10,54,.85),rgba(10,5,28,.85));border:1px solid rgba(138,75,255,.32);border-radius:0;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%);padding:16px 18px}
+.flow-item .fi-n{width:28px;height:28px;border-radius:0;background:linear-gradient(135deg,var(--cy),var(--mg));color:#05010f;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px;font-weight:800;margin-bottom:9px;clip-path:polygon(25% 0,100% 0,100% 75%,75% 100%,0 100%,0 25%);box-shadow:0 0 12px rgba(0,240,255,.45)}
+.flow-item b{display:block;font-size:14.5px;margin-bottom:3px;color:#fff}
+.flow-item span{font-size:12.5px;color:var(--muted);line-height:1.65}
+.note-line{margin-top:28px;font-size:12.5px;color:var(--muted);line-height:1.85;border-top:1px dashed rgba(0,240,255,.28);padding-top:14px}
+.note-line b{color:var(--cy)}
+
+/* 章节页 */
+.ch-head{position:relative;overflow:hidden;clip-path:polygon(0 0,calc(100% - 30px) 0,100% 30px,100% 100%,30px 100%,0 calc(100% - 30px));background:radial-gradient(620px 280px at 100% 0%,rgba(255,43,214,.34),transparent 62%),radial-gradient(520px 280px at 0% 100%,rgba(0,240,255,.24),transparent 62%),linear-gradient(135deg,rgba(20,8,56,.96),rgba(36,8,72,.96));color:#f4f1ff;border:1px solid rgba(255,43,214,.42);padding:30px 34px;filter:drop-shadow(0 0 22px rgba(255,43,214,.22))}
+.ch-head::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--mg),var(--cy),var(--yl));box-shadow:0 0 16px var(--mg)}
+.ch-head .ch-no{font-family:var(--mono);font-size:12px;letter-spacing:3px;color:var(--cy)}
+.ch-head h1{margin:6px 0 10px;font-size:33px;font-weight:900;letter-spacing:1.5px;line-height:1.3;color:#fff;text-shadow:0 0 18px rgba(255,43,214,.5)}
+.ch-head p{margin:0;font-size:13.8px;line-height:1.8;color:#cfc8f0;max-width:780px}
+.ch-stats{display:flex;gap:24px;margin-top:18px;font-family:var(--mono);font-size:12px;color:#b7b0e2;flex-wrap:wrap}
+.ch-stats b{color:var(--yl);font-size:16px;margin-right:4px;font-family:var(--mono);text-shadow:0 0 10px rgba(255,230,0,.55)}
+.ch-advice{margin-top:14px;background:rgba(0,240,255,.07);border-left:3px solid var(--cy);border-radius:0;padding:10px 14px;font-size:12.8px;line-height:1.75;color:#cfc8f0}
+.ch-advice b{color:var(--cy);margin-right:6px}
+
+.tree{background:linear-gradient(160deg,rgba(18,9,48,.88),rgba(10,5,28,.88));border:1px solid rgba(138,75,255,.32);border-radius:0;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%);padding:18px 22px;margin-top:18px}
+.tree-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.tree-title h3{margin:0;font-size:16px;color:#fff;letter-spacing:1px}
+.tree-title h3::before{content:"▍";color:var(--mg);margin-right:4px;text-shadow:0 0 10px var(--mg)}
+.tree-title span{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.tree-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px 18px}
+.tree-node{padding:7px 0 7px 13px;border-left:2px solid rgba(138,75,255,.4);cursor:pointer;font-size:13px;line-height:1.55;transition:.15s}
+.tree-node:hover{border-left-color:var(--mg);background:linear-gradient(90deg,rgba(255,43,214,.09),transparent)}
+.tree-node b{display:block;font-size:13.2px;color:#fff;font-weight:600}
+.tree-node span{font-size:11.5px;color:var(--muted)}
+
+.sec-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:28px 0 12px;flex-wrap:wrap}
+.sec-tools h2{margin:0;font-size:20px;color:#fff;letter-spacing:1px}
+.sec-tools h2::before{content:"▍";color:var(--cy);margin-right:4px;text-shadow:0 0 12px var(--cy)}
+.sec-tools .tools{display:flex;gap:8px;flex-wrap:wrap}
+.tool-btn{border:1px solid rgba(0,240,255,.35);background:rgba(0,240,255,.04);color:var(--cy);border-radius:0;padding:5px 14px;font-size:12.3px;cursor:pointer;transition:.15s;clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px)}
+.tool-btn:hover{background:rgba(0,240,255,.14);color:#fff;box-shadow:0 0 14px rgba(0,240,255,.3)}
+.tool-btn.on{background:linear-gradient(90deg,var(--cy),var(--mg));color:#05010f;border-color:transparent;font-weight:800}
+
+details.sec{background:linear-gradient(180deg,rgba(14,7,40,.9),rgba(9,4,26,.9));border:1px solid rgba(0,240,255,.18);border-radius:0;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%);margin-bottom:14px;overflow:hidden;transition:border-color .2s}
+details.sec[open]{border-color:rgba(0,240,255,.42);filter:drop-shadow(0 0 14px rgba(0,240,255,.16))}
+details.sec.board{border-left:4px solid var(--mg)}
+details.sec.main-sec{border-left:4px solid var(--cy)}
+details.sec.exercise{border-left:4px solid var(--yl)}
+details.sec.supplement{border-left:4px solid var(--pp)}
+html.hide-mastered .kp.mastered{display:none}
+.sec-sum{list-style:none;cursor:pointer;padding:16px 20px;display:flex;align-items:center;gap:14px;user-select:none;transition:.15s}
+.sec-sum::-webkit-details-marker{display:none}
+.sec-sum:hover{background:rgba(0,240,255,.06)}
+.sec-badge{flex:0 0 auto;font-family:var(--mono);font-size:11px;font-weight:800;letter-spacing:1px;padding:3px 10px;border-radius:2px;background:rgba(0,240,255,.14);color:var(--cy);border:1px solid rgba(0,240,255,.5);white-space:nowrap}
+.sec.board .sec-badge{background:rgba(255,43,214,.15);color:#ff9bea;border-color:rgba(255,43,214,.55)}
+.sec.exercise .sec-badge{background:rgba(255,230,0,.12);color:var(--yl);border-color:rgba(255,230,0,.5)}
+.sec.supplement .sec-badge{background:rgba(138,75,255,.18);color:#c4a8ff;border-color:rgba(138,75,255,.55)}
+.sec-title-wrap{flex:1 1 auto;min-width:0}
+.sec-title{font-weight:800;font-size:16.5px;line-height:1.4;color:#fff;letter-spacing:.5px}
+.sec-sub{font-size:11.8px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sec-right{flex:0 0 auto;display:flex;align-items:center;gap:12px}
+.sec-prog{font-family:var(--mono);font-size:11.5px;color:var(--muted);white-space:nowrap}
+.sec-prog b{color:var(--cy);font-weight:800}
+.sec-caret{transition:.2s;color:var(--cy);font-size:12px}
+details[open] .sec-caret{transform:rotate(90deg)}
+.sec-body{padding:2px 20px 18px;border-top:1px dashed rgba(0,240,255,.2)}
+.sec-summary{font-size:13.5px;color:#c6c0ec;line-height:1.75;margin:12px 0 4px;padding:10px 13px;background:rgba(0,240,255,.05);border-left:2px solid var(--cy);border-radius:0}
+.sec-video{font-family:var(--mono);font-size:11.5px;color:var(--cy);margin-left:4px;white-space:nowrap}
+.sec-video:hover{text-decoration:underline;text-shadow:0 0 10px rgba(0,240,255,.7)}
+
+.kp{padding:16px 4px 14px;border-bottom:1px dashed rgba(138,75,255,.24);position:relative}
+.kp:last-child{border-bottom:none;padding-bottom:4px}
+.kp.flash{animation:flashcy 2.2s ease}
+@keyframes flashcy{0%{background:rgba(0,240,255,.28);box-shadow:inset 0 0 36px rgba(0,240,255,.4)}100%{background:transparent;box-shadow:inset 0 0 0 transparent}}
+.kp-head{display:flex;align-items:flex-start;gap:10px}
+.kp-idx{flex:0 0 auto;font-family:var(--mono);font-size:11.5px;color:#05010f;background:var(--cy);border-radius:2px;padding:1px 6px;margin-top:3px;font-weight:800;box-shadow:0 0 8px rgba(0,240,255,.45)}
+.kp-title{flex:1 1 auto;margin:0;font-size:16.3px;font-weight:800;line-height:1.5;color:#fff;letter-spacing:.3px}
+.kp.mastered .kp-title{color:#8f88c2}
+.kp.mastered .kp-idx{background:rgba(57,255,136,.85);box-shadow:0 0 8px rgba(57,255,136,.45)}
+.kp.mastered .kp-title::after{content:" ✓";color:var(--gr);font-family:sans-serif;font-size:13px;text-shadow:0 0 8px var(--gr)}
+.master{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#a9a3d6;cursor:pointer;padding:3px 10px;border-radius:2px;border:1px solid rgba(0,240,255,.3);background:rgba(0,240,255,.04);user-select:none;white-space:nowrap;margin-top:1px;transition:.15s;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
+.master:hover{border-color:var(--cy);color:var(--cy);box-shadow:0 0 12px rgba(0,240,255,.25)}
+.master input{accent-color:var(--mg);margin:0;cursor:pointer}
+.master.on{background:rgba(57,255,136,.12);border-color:var(--gr);color:var(--gr);box-shadow:0 0 12px rgba(57,255,136,.25)}
+.kp-core{margin:7px 0 0 40px;font-size:14.3px;line-height:1.9;color:#d6d1f5}
+.kp-core p{margin:0 0 5px}
+.kp-core p:last-child{margin-bottom:0}
+.kp-formula{margin:9px 0 0 40px;background:rgba(0,240,255,.05);border:1px solid rgba(0,240,255,.28);border-left:3px solid var(--cy);border-radius:0;padding:10px 14px;overflow-x:auto;font-size:15px;text-align:center;color:#c9fbff;box-shadow:inset 0 0 26px rgba(0,240,255,.07)}
+.kp-formula .katex-display{margin:.2em 0}
+.kp-extra{margin:9px 0 0 40px;font-size:13.4px;line-height:1.8;padding:8px 12px 8px 14px;border-radius:0;color:#d6d1f5}
+.kp-tip{background:rgba(255,230,0,.06);border-left:3px solid var(--yl);color:#eee8c4}
+.kp-ex{background:rgba(255,43,214,.07);border-left:3px solid var(--mg);color:#f2d9f1}
+.kp-extra b{font-family:var(--mono);font-size:11.5px;letter-spacing:.5px;display:inline-block;margin-right:6px;padding:1px 6px;border-radius:2px;vertical-align:1px;font-weight:800}
+.kp-tip b{background:rgba(255,230,0,.18);color:var(--yl)}
+.kp-ex b{background:rgba(255,43,214,.22);color:#ff9bea}
+.sec-empty{font-size:13px;color:var(--muted);padding:10px 2px}
+
+/* 公式手册 */
+.fm-head{margin-bottom:18px}
+.fm-head h1{margin:0 0 6px;font-size:30px;color:#fff;text-shadow:0 0 18px rgba(0,240,255,.45);letter-spacing:1.5px}
+.fm-head h1::before{content:"▍";color:var(--cy);margin-right:6px;text-shadow:0 0 12px var(--cy)}
+.fm-head p{margin:0;color:var(--muted);font-size:13.5px}
+.fm-ch{background:linear-gradient(160deg,rgba(18,9,48,.88),rgba(10,5,28,.88));border:1px solid rgba(0,240,255,.2);border-radius:0;margin-bottom:16px;overflow:hidden;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%)}
+.fm-ch summary{list-style:none;cursor:pointer;padding:14px 20px;font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:space-between;color:#fff;background:rgba(0,240,255,.07);border-bottom:1px solid rgba(0,240,255,.18);letter-spacing:.5px}
+.fm-ch summary::-webkit-details-marker{display:none}
+.fm-ch summary span{font-family:var(--mono);font-size:12px;color:var(--cy);font-weight:400}
+.fm-list{padding:4px 20px 14px}
+.frow{padding:12px 0;border-bottom:1px dashed rgba(138,75,255,.24)}
+.frow:last-child{border-bottom:none}
+.fmeta{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:2px}
+.fmeta a{font-size:13.5px;font-weight:700;cursor:pointer;color:#fff}
+.fmeta a:hover{color:var(--cy);text-shadow:0 0 10px rgba(0,240,255,.6)}
+.fmeta span{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.fmath{overflow-x:auto;text-align:center;font-size:15px;padding:2px 4px;color:#c9fbff}
+.fmath .katex-display{margin:.35em 0}
+
+/* 弹窗：随机抽查 */
+.modal-mask{position:fixed;inset:0;z-index:100;background:rgba(2,0,12,.76);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px}
+.modal-mask.open{display:flex}
+.modal{background:linear-gradient(160deg,#12073e,#0a0322);border:1px solid rgba(0,240,255,.55);border-radius:0;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,26px 100%,0 calc(100% - 26px));max-width:640px;width:100%;padding:26px 28px 22px;box-shadow:0 0 70px rgba(0,240,255,.32),0 0 140px rgba(255,43,214,.18);max-height:86vh;overflow:auto;position:relative;color:var(--ink)}
+.modal::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--cy),var(--mg),var(--yl))}
+.modal-close{position:absolute;top:14px;right:16px;border:none;background:none;font-size:22px;color:var(--cy);cursor:pointer;line-height:1}
+.modal-close:hover{color:var(--mg);text-shadow:0 0 12px var(--mg)}
+.modal-kicker{font-family:var(--mono);font-size:11px;letter-spacing:3px;color:var(--mg);font-weight:800}
+.modal-title{font-size:22px;font-weight:900;margin:8px 0 4px;line-height:1.45;color:#fff;letter-spacing:.5px}
+.modal-path{font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:14px}
+.modal-answer{display:none;border-top:1px dashed rgba(0,240,255,.25);padding-top:12px;font-size:14px;line-height:1.85;color:#d6d1f5}
+.modal-answer.show{display:block}
+.modal-answer b{color:var(--yl)}
+.modal-answer .fmath{text-align:left;background:rgba(0,240,255,.06);border:1px solid rgba(0,240,255,.22);border-radius:0;padding:8px 12px;margin:8px 0;text-align:center}
+.modal-actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+
+.footer{margin-top:50px;font-family:var(--mono);font-size:11.5px;color:var(--muted);text-align:center;line-height:1.9;border-top:1px dashed rgba(0,240,255,.25);padding-top:16px}
+
+
+/* ===== 习题练习 ===== */
+.pr-head{position:relative;overflow:hidden;clip-path:polygon(0 0,calc(100% - 30px) 0,100% 30px,100% 100%,30px 100%,0 calc(100% - 30px));background:radial-gradient(620px 280px at 100% 0%,rgba(0,240,255,.3),transparent 62%),radial-gradient(520px 280px at 0% 100%,rgba(255,43,214,.26),transparent 62%),linear-gradient(135deg,rgba(20,8,56,.96),rgba(36,8,72,.96));color:#f4f1ff;border:1px solid rgba(0,240,255,.45);padding:30px 34px;filter:drop-shadow(0 0 22px rgba(0,240,255,.2))}
+.pr-head::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--cy),var(--yl),var(--mg));box-shadow:0 0 16px var(--cy)}
+.pr-head .ch-no{font-family:var(--mono);font-size:12px;letter-spacing:3px;color:var(--cy)}
+.pr-head h1{margin:6px 0 10px;font-size:33px;font-weight:900;letter-spacing:1.5px;line-height:1.3;color:#fff;text-shadow:0 0 18px rgba(0,240,255,.5)}
+.pr-head p{margin:0;font-size:13.8px;line-height:1.8;color:#cfc8f0;max-width:780px}
+.pr-progress{height:5px;background:rgba(255,255,255,.08);margin-top:16px;overflow:hidden;max-width:420px}
+.pr-progress i{display:block;height:100%;background:linear-gradient(90deg,var(--cy),var(--mg),var(--yl));box-shadow:0 0 10px rgba(0,240,255,.7);transition:width .3s}
+.pr-filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.pr-chip{border:1px solid rgba(0,240,255,.3);background:rgba(0,240,255,.04);color:#bfe9ff;padding:6px 14px;font-size:12.5px;cursor:pointer;transition:.15s;clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px);font-family:var(--disp)}
+.pr-chip:hover{background:rgba(0,240,255,.14);color:#fff;box-shadow:0 0 12px rgba(0,240,255,.3)}
+.pr-chip.on{background:linear-gradient(90deg,var(--cy),var(--mg));color:#05010f;font-weight:800;border-color:transparent}
+.q-list{display:flex;flex-direction:column;gap:16px}
+.pr-empty{padding:36px 20px;text-align:center;color:var(--muted);border:1px dashed rgba(0,240,255,.3);font-size:13.5px}
+.q-card{background:linear-gradient(160deg,rgba(18,9,48,.9),rgba(10,5,28,.9));border:1px solid rgba(0,240,255,.2);border-left:3px solid var(--cy);border-radius:0;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%);padding:18px 22px 16px;transition:.2s}
+.q-card.done-ok{border-left-color:var(--gr)}
+.q-card.done-bad{border-left-color:#ff4d6d}
+.q-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.q-no{font-family:var(--mono);font-size:12px;font-weight:800;color:#05010f;background:var(--cy);padding:1px 7px;border-radius:2px;box-shadow:0 0 8px rgba(0,240,255,.45)}
+.q-type{font-family:var(--mono);font-size:11px;color:var(--mg);border:1px solid rgba(255,43,214,.5);padding:1px 8px;border-radius:2px;background:rgba(255,43,214,.08);letter-spacing:1px}
+.q-ch{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.q-mark{margin-left:auto;font-family:var(--mono);font-size:12px;font-weight:800;padding:2px 10px;border-radius:2px}
+.q-mark.ok{color:var(--gr);border:1px solid rgba(57,255,136,.55);background:rgba(57,255,136,.1);text-shadow:0 0 8px rgba(57,255,136,.6)}
+.q-mark.bad{color:#ff7b93;border:1px solid rgba(255,77,109,.55);background:rgba(255,77,109,.1)}
+.q-stem{font-size:15px;line-height:1.9;color:#f1eeff;margin-bottom:10px}
+.q-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.q-opt{display:flex;align-items:center;gap:10px;text-align:left;padding:9px 14px;border:1px solid rgba(0,240,255,.25);background:rgba(0,240,255,.04);color:#e6e2ff;font-size:14px;cursor:pointer;transition:.15s;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);line-height:1.6}
+.q-opt > b{flex:0 0 auto;font-family:var(--mono);font-size:12px;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(0,240,255,.5);color:var(--cy);border-radius:2px}
+.q-opt > span{flex:1 1 auto;min-width:0;overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.q-opt:hover{border-color:var(--cy);background:rgba(0,240,255,.12);box-shadow:0 0 14px rgba(0,240,255,.22)}
+.q-card.done-ok .q-opt, .q-card.done-bad .q-opt{cursor:default}
+.q-opt.right{border-color:var(--gr);background:rgba(57,255,136,.12);color:#fff;box-shadow:0 0 14px rgba(57,255,136,.25)}
+.q-opt.right > b{background:var(--gr);color:#05010f;border-color:var(--gr)}
+.q-opt.wrong{border-color:#ff4d6d;background:rgba(255,77,109,.12);color:#ffd9e0}
+.q-opt.wrong > b{background:#ff4d6d;color:#05010f;border-color:#ff4d6d}
+.q-fill .q-input{width:100%;height:38px;background:rgba(0,240,255,.04);border:1px solid rgba(0,240,255,.28);color:#fff;padding:0 12px;font-size:13.5px;outline:none;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.q-input:focus{border-color:var(--cy);box-shadow:0 0 16px rgba(0,240,255,.25)}
+.q-actions{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.q-sol{display:none;margin-top:12px;padding:12px 14px;background:rgba(0,240,255,.05);border:1px solid rgba(0,240,255,.26);border-left:3px solid var(--yl);overflow-x:auto}
+.q-sol.show{display:block}
+.q-ans{font-size:14px;color:#fff;line-height:1.9}
+.q-exp{font-size:13.8px;color:#d6d1f5;line-height:1.9;margin-top:4px}
+.q-ans b,.q-exp b{font-family:var(--mono);font-size:11.5px;display:inline-block;margin-right:6px;padding:1px 6px;border-radius:2px;vertical-align:1px}
+.q-ans b{background:rgba(255,230,0,.18);color:var(--yl)}
+.q-exp b{background:rgba(0,240,255,.16);color:var(--cy)}
+.q-self{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.q-self-tip{font-size:12px;color:var(--muted)}
+.q-selfbtn{border:1px solid rgba(0,240,255,.3);background:transparent;color:#c9c2ee;font-size:12px;padding:4px 12px;cursor:pointer;transition:.15s;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
+.q-selfbtn.ok:hover,.q-selfbtn.ok.on{border-color:var(--gr);color:var(--gr);background:rgba(57,255,136,.12)}
+.q-selfbtn.bad:hover,.q-selfbtn.bad.on{border-color:#ff4d6d;color:#ff7b93;background:rgba(255,77,109,.12)}
+.pr-cta{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:22px 26px;background:radial-gradient(500px 200px at 100% 0%,rgba(255,43,214,.25),transparent 60%),linear-gradient(135deg,rgba(20,8,56,.95),rgba(36,8,72,.95));border:1px solid rgba(255,43,214,.45);clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,0 100%);filter:drop-shadow(0 0 18px rgba(255,43,214,.18))}
+.pr-cta h3{margin:0 0 4px;font-size:19px;color:#fff;letter-spacing:1px}
+.pr-cta h3::before{content:"▍";color:var(--mg);margin-right:4px;text-shadow:0 0 10px var(--mg)}
+.pr-cta p{margin:0;font-size:13px;color:#c9c2ee;line-height:1.7;max-width:640px}
+@media (max-width: 980px){
+  .q-opts{grid-template-columns:1fr}
+  .pr-head h1{font-size:28px}
+  .q-card{padding:16px 14px 14px}
+}
+
+@media (max-width: 980px){
+  .layout{grid-template-columns:1fr}
+  .sidebar{position:static;height:auto;border-right:none;border-bottom:1px solid rgba(0,240,255,.18);padding:12px 16px;background:rgba(8,3,26,.5)}
+  .side-title,.side-tip,.side-div{display:none}
+  .side-nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+  .side-link{white-space:nowrap;margin:0}
+  .side-chapters{display:flex;gap:6px;overflow-x:auto;margin-top:6px;padding-bottom:2px}
+  .side-ch{flex:0 0 auto;border:1px solid rgba(0,240,255,.25);margin:0;min-width:150px}
+  .sp-meta{display:none}
+  .main{padding:22px 18px 70px}
+  .hero{flex-direction:column;align-items:flex-start;padding:28px 24px}
+  .hero h1{font-size:28px}
+  .hero-ring{width:120px;height:120px;align-self:center}
+  .flow{grid-template-columns:1fr}
+  .brand-txt{font-size:15px}
+  .brand-sub{display:none}
+  .top-prog{display:none}
+  .topbar{gap:10px;padding:0 12px}
+  .kp-core,.kp-formula,.kp-extra{margin-left:0}
+  body::after{height:46vh;bottom:-18vh}
+}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="fx-scan"></div>
+
+<header class="topbar">
+  <div class="brand" onclick="location.hash='#/'">
+    <div class="brand-mark">∫</div>
+    <div>
+      <div class="brand-txt">高数知识点拆解</div>
+      <span class="brand-sub">宋浩 · 高等数学 2.0</span>
+    </div>
+  </div>
+  <div class="searchwrap">
+    <input id="search" type="search" autocomplete="off" placeholder="搜索知识点、公式、方法（按 / 聚焦）">
+    <span class="search-ico">⌕</span>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+  <div class="top-prog"><span>已掌握</span><b id="topDone">0</b><span>/ <span id="topTotal">0</span></span></div>
+  <button class="btn-ghost" onclick="openQuiz()">⚡ 随机抽查</button>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main" id="main"></main>
+</div>
+
+<div class="modal-mask" id="quizMask">
+  <div class="modal">
+    <button class="modal-close" onclick="closeQuiz()">×</button>
+    <div class="modal-kicker">随机抽查 · 回忆知识点</div>
+    <div class="modal-title" id="quizTitle">—</div>
+    <div class="modal-path" id="quizPath"></div>
+    <div class="modal-answer" id="quizAnswer"></div>
+    <div class="modal-actions" id="quizActions">
+      <button class="btn btn-green" onclick="revealQuiz()">显示答案</button>
+      <button class="btn btn-soft" onclick="nextQuiz()">换一题</button>
+    </div>
+  </div>
+</div>
+
+<!--__KATEX_JS__-->
+<script>
+/*__DATA__*/
+</script>
+<script>
+/* ===================== 状态与工具 ===================== */
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+let progress = new Set(store.get('shgs-progress-v1', []));
+const FLAT = [];   // 全部知识点扁平索引
+const CHMAP = {};  // 章节索引
+DATA.chapters.forEach((ch, ci) => {
+  CHMAP[ch.id] = ch;
+  ch.sections.forEach(sec => {
+    sec.kps.forEach((kp, ki) => {
+      kp._id = sec.id + '-' + (ki + 1);
+      kp._ch = ch.id; kp._sec = sec.id;
+      FLAT.push({ id: kp._id, ch, sec, kp });
+    });
+  });
+});
+const TOTAL_KP = FLAT.length;
+const es = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const paras = s => String(s || '').split('\n').filter(x => x.trim()).map(p => '<p>' + es(p) + '</p>').join('');
+const plain = s => String(s || '').replace(/\\[a-zA-Z]+/g, ' ').replace(/[{}^_\\]/g, ' ').replace(/\s+/g, ' ').trim();
+function renderMath(el){
+  if (window.renderMathInElement) {
+    try { renderMathInElement(el, {
+      delimiters: [{left:'\\(', right:'\\)', display:false}, {left:'\\[', right:'\\]', display:true}],
+      throwOnError: false, strict: false
+    }); } catch(e){}
+  }
+}
+function chStats(ch){
+  let total = 0, done = 0;
+  ch.sections.forEach(s => s.kps.forEach(k => { total++; if (progress.has(k._id)) done++; }));
+  return { total, done };
+}
+function totalDone(){ return FLAT.filter(x => progress.has(x.id)).length; }
+
+/* ===================== 路由 ===================== */
+function parseHash(){
+  const h = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
+  const parts = h.split('/').filter(Boolean);
+  if (parts[0] === 'ch' && CHMAP[parts[1]]) return { view:'ch', ch:parts[1] };
+  if (parts[0] === 'kp' && parts[1]) return { view:'kp', id:parts[1] };
+  if (parts[0] === 'formulas') return { view:'formulas' };
+  if (parts[0] === 'practice') return { view:'practice' };
+  return { view:'home' };
+}
+function go(hash){ if (location.hash === hash) route(); else location.hash = hash; }
+
+function afterRender(){}
+window.addEventListener('hashchange', route);
+function route(){
+  const r = parseHash();
+  document.getElementById('searchResults').classList.remove('open');
+  if (r.view === 'home') { renderHome(); afterRender('home'); }
+  else if (r.view === 'ch') { renderChapter(r.ch, null); afterRender('ch', r.ch); }
+  else if (r.view === 'kp') {
+    const item = FLAT.find(x => x.id === r.id);
+    if (item) { renderChapter(item.ch.id, r.id); afterRender('kp', item.ch.id, r.id); }
+    else { renderHome(); afterRender('home'); }
+  }
+  else if (r.view === 'formulas') { renderFormulas(); afterRender('formulas'); }
+  else if (r.view === 'practice') { renderPractice(); afterRender('practice'); }
+  renderSidebar(r);
+  updateTop();
+  window.scrollTo({top:0, behavior:'instant'});
+}
+
+/* ===================== 侧栏 ===================== */
+function renderSidebar(r){
+  const sb = document.getElementById('sidebar');
+  const activeCh = r.view === 'ch' ? r.ch : (r.view === 'kp' && FLAT.find(x => x.id === r.id) ? FLAT.find(x => x.id === r.id)._ch : null);
+  let html = '<nav class="side-nav">';
+  html += '<a class="side-link' + (r.view === 'home' ? ' active' : '') + '" href="#/"><span class="ic">⌂</span><span>学习首页</span></a>';
+  html += '<a class="side-link' + (r.view === 'formulas' ? ' active' : '') + '" href="#/formulas"><span class="ic">ƒ</span><span>公式速查手册</span></a>';
+  html += '<a class="side-link' + (r.view === 'practice' ? ' active' : '') + '" href="#/practice"><span class="ic">✎</span><span>习题练习</span></a>';
+  html += '</nav><div class="side-div"></div><div class="side-title">课程章节 · 定积分 → 无穷级数</div><div class="side-chapters">';
+  DATA.chapters.forEach(ch => {
+    const st = chStats(ch);
+    const pct = st.total ? Math.round(st.done / st.total * 100) : 0;
+    html += '<a class="side-ch' + (activeCh === ch.id ? ' active' : '') + '" href="#/ch/' + ch.id + '">' +
+      '<div class="side-ch-row"><span class="sp-num">' + es(ch.no) + '</span><span class="sp-name">' + es(ch.name) + '</span></div>' +
+      '<div class="sp-meta"><span>' + ch.sections.length + ' 讲 · ' + st.total + ' 知识点</span><span>' + pct + '%</span></div>' +
+      '<div class="sp-bar"><i style="width:' + pct + '%"></i></div></a>';
+  });
+  html += '</div>';
+  html += '<div class="side-tip"><b>怎么用：</b>先看对应视频，再读本页知识点卡片，会的点「已掌握」。右上角可随机抽查；<br>共 105 讲：59 讲正课 + 46 讲黑板串讲。</div>';
+  sb.innerHTML = html;
+}
+function updateTop(){
+  document.getElementById('topDone').textContent = totalDone();
+  document.getElementById('topTotal').textContent = TOTAL_KP;
+}
+
+/* ===================== 首页 ===================== */
+function renderHome(){
+  const chCount = DATA.chapters.length;
+  const secCount = DATA.chapters.reduce((a, c) => a + c.sections.length, 0);
+  const fCount = FLAT.filter(x => x.kp.f).length;
+  const done = totalDone();
+  const pct = TOTAL_KP ? Math.round(done / TOTAL_KP * 100) : 0;
+  const R = 64, C = 2 * Math.PI * R;
+  const dash = (pct / 100) * C;
+  const last = store.get('shgs-last', null);
+  let lastBtn = '';
+  if (last && last.ch && CHMAP[last.ch]) lastBtn = '<button class="btn btn-gold" onclick="go(\'#/ch/' + last.ch + '\')">▶ 继续上次：' + es(CHMAP[last.ch].no + ' ' + CHMAP[last.ch].name) + '</button>';
+  else lastBtn = '<button class="btn btn-gold" onclick="go(\'#/ch/' + DATA.chapters[0].id + '\')">▶ 从第五章开始</button>';
+
+  let html = '<div class="hero">' +
+    '<div class="hero-main">' +
+      '<div class="hero-kicker">宋浩《高等数学》全程教学视频 2.0 版 · 知识点拆解</div>' +
+      '<h1>从「定积分的定义」<br>到 <em>无穷级数</em>，一网打尽</h1>' +
+      '<div class="hero-sub">覆盖第 44 讲「定积分的定义」起至结课的 105 个视频：定积分、定积分应用、微分方程、向量代数与空间解析几何、多元微分、重积分、曲线曲面积分、无穷级数，含全部黑板串讲。每讲拆成可直接背诵、可直接做题的知识点卡片。</div>' +
+      '<div class="hero-stats">' +
+        '<div class="hstat"><div class="n">' + chCount + '</div><div class="l">章</div></div>' +
+        '<div class="hstat"><div class="n">' + secCount + '</div><div class="l">讲视频</div></div>' +
+        '<div class="hstat"><div class="n">' + TOTAL_KP + '</div><div class="l">知识点</div></div>' +
+        '<div class="hstat"><div class="n">' + fCount + '</div><div class="l">核心公式</div></div>' +
+      '</div>' +
+      '<div class="hero-actions">' + lastBtn +
+        '<button class="btn btn-line" onclick="go(\'#/practice\')">✎ 习题练习</button>' +
+        '<button class="btn btn-line" onclick="go(\'#/formulas\')">ƒ 公式速查手册</button>' +
+        '<button class="btn btn-line" onclick="openQuiz()">⚡ 随机抽查</button>' +
+      '</div>' +
+    '</div>' +
+    '<div class="hero-ring">' +
+      '<svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="' + R + '" fill="none" stroke="rgba(0,240,255,.18)" stroke-width="9"/>' +
+      '<circle cx="75" cy="75" r="' + R + '" fill="none" stroke="#00f0ff" stroke-width="9" stroke-linecap="round" stroke-dasharray="' + dash + ' ' + C + '"/></svg>' +
+      '<div class="ring-txt"><b>' + pct + '%</b><span>学习进度</span></div>' +
+    '</div>' +
+  '</div>';
+
+  html += '<div class="home-sec"><div class="home-sec-head"><h2>八章知识地图</h2><span>点击章节进入 · 每章含正课与黑板串讲</span></div><div class="ch-grid">';
+  DATA.chapters.forEach((ch, i) => {
+    const st = chStats(ch);
+    const p = st.total ? Math.round(st.done / st.total * 100) : 0;
+    html += '<a class="ch-card" href="#/ch/' + ch.id + '">' +
+      '<div class="chnum">' + String(i + 1).padStart(2, '0') + '</div>' +
+      '<h3>' + es(ch.name) + '</h3>' +
+      '<div class="chsub">' + es(ch.sub || '') + '</div>' +
+      '<div class="chmeta"><span><b>' + ch.sections.length + '</b> 讲视频</span><span><b>' + st.total + '</b> 个知识点</span><span>已掌握 <b>' + st.done + '</b></span></div>' +
+      '<div class="bar"><i style="width:' + p + '%"></i></div>' +
+      '<div class="pct">' + p + '%</div>' +
+    '</a>';
+  });
+  html += '</div></div>';
+
+  html += '<div class="home-sec"><div class="pr-cta"><div><h3>实战演练 · 习题练习</h3><p>8 章共 ' + PRACTICE.length + ' 道题（选择 + 填空 + 计算）：点选项立即判对错，对答案即出解析；自动统计正确率，做错的题可筛出来重做。</p></div><button class="btn btn-gold" onclick="go(\'#/practice\')">开始刷题 ▶</button></div></div>';
+
+  html += '<div class="home-sec"><div class="home-sec-head"><h2>三步学习法</h2><span>看 → 拆 → 测</span></div><div class="flow">' +
+    '<div class="flow-item"><div class="fi-n">1</div><b>看视频</b><span>每张卡片右上角都有「看这讲」直达 B 站对应分P，先听宋浩老师把来龙去脉讲清楚。</span></div>' +
+    '<div class="flow-item"><div class="fi-n">2</div><b>读卡片</b><span>每讲拆成若干知识点：核心讲解 + 公式 + 易错/方法 + 例题，按「定义 → 公式 → 题型」记。</span></div>' +
+    '<div class="flow-item"><div class="fi-n">3</div><b>标记与抽查</b><span>懂了就勾「已掌握」，进度自动保存在本机浏览器；用右上角「随机抽查」检验记忆。</span></div>' +
+  '</div></div>';
+
+  html += '<div class="note-line"><b>内容说明：</b>全站按宋浩老师课程分P顺序编排（第 44 讲 → 第 59 讲正课 + 黑板串讲），章节名采用配套同济《高等数学》教材的章序；「黑板」系列为对应章节的复盘串讲，已放在各章末尾。知识点内容为按讲次整理的学习笔记，建议配合视频使用。</div>';
+
+  document.getElementById('main').innerHTML = html;
+}
+
+/* ===================== 章节页 ===================== */
+const OPEN_STATE = {}; // 章节内展开记忆
+function secHTML(ch, sec){
+  const kindCls = sec.board ? 'board' : (sec.exercise ? 'exercise' : (sec.supplement ? 'supplement' : 'main-sec'));
+  const badge = sec.board ? '黑板串讲' : (sec.exercise ? '习题讲解' : (sec.supplement ? '补充' : '第 ' + sec.num + ' 讲'));
+  const done = sec.kps.filter(k => progress.has(k._id)).length;
+  const opened = OPEN_STATE[ch.id] && OPEN_STATE[ch.id][sec.id] ? ' open' : '';
+  let kHtml = '';
+  sec.kps.forEach((kp, i) => {
+    const isDone = progress.has(kp._id);
+    kHtml += '<article class="kp' + (isDone ? ' mastered' : '') + '" id="kp-' + kp._id + '">' +
+      '<div class="kp-head">' +
+        '<span class="kp-idx">' + String(i + 1).padStart(2, '0') + '</span>' +
+        '<h4 class="kp-title">' + es(kp.t) + '</h4>' +
+        '<label class="master' + (isDone ? ' on' : '') + '"><input type="checkbox" data-kp="' + kp._id + '"' + (isDone ? ' checked' : '') + '><span>已掌握</span></label>' +
+      '</div>' +
+      '<div class="kp-core">' + paras(kp.core) + '</div>' +
+      (kp.f ? '<div class="kp-formula">\\[' + es(kp.f) + '\\]</div>' : '') +
+      (kp.tip ? '<div class="kp-extra kp-tip"><b>易错 · 方法</b>' + es(kp.tip) + '</div>' : '') +
+      (kp.ex ? '<div class="kp-extra kp-ex"><b>例题 · 结论</b>' + es(kp.ex) + '</div>' : '') +
+    '</article>';
+  });
+  return '<details class="sec ' + kindCls + '" data-sec="' + sec.id + '"' + opened + '>' +
+    '<summary class="sec-sum">' +
+      '<span class="sec-badge">' + es(badge) + '</span>' +
+      '<div class="sec-title-wrap"><div class="sec-title">' + es(sec.title) + '</div>' +
+        '<div class="sec-sub">P' + sec.p + ' · 时长 ' + es(sec.dur || '') + ' · ' + sec.kps.length + ' 个知识点' +
+          ' <a class="sec-video" href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=' + sec.p + '" target="_blank" rel="noopener" onclick="event.stopPropagation()">在 B 站看这讲 ↗</a></div>' +
+      '</div>' +
+      '<div class="sec-right"><span class="sec-prog" data-secprog="' + sec.id + '"><b>' + done + '</b>/' + sec.kps.length + '</span><span class="sec-caret">▶</span></div>' +
+    '</summary>' +
+    '<div class="sec-body">' +
+      (sec.summary ? '<div class="sec-summary">' + es(sec.summary) + '</div>' : '') +
+      (kHtml || '<div class="sec-empty">本讲暂无知识点</div>') +
+    '</div>' +
+  '</details>';
+}
+
+function renderChapter(chId, focusKp){
+  const ch = CHMAP[chId];
+  if (!ch) { renderHome(); return; }
+  store.set('shgs-last', { ch: chId });
+  const st = chStats(ch);
+  const pct = st.total ? Math.round(st.done / st.total * 100) : 0;
+  const idx = DATA.chapters.indexOf(ch);
+
+  let html = '<div class="crumb"><a href="#/">学习首页</a><span>/</span>' + es(ch.no) + ' · ' + es(ch.name) + '</div>';
+  html += '<div class="ch-head">' +
+    '<div class="ch-no">' + es(ch.no) + ' · CHAPTER ' + String(idx + 1).padStart(2, '0') + '</div>' +
+    '<h1>' + es(ch.name) + '</h1>' +
+    '<p>' + es(ch.intro || '') + '</p>' +
+    (ch.advice ? '<div class="ch-advice"><b>学法建议</b>' + es(ch.advice) + '</div>' : '') +
+    '<div class="ch-stats"><span><b>' + ch.sections.length + '</b>讲视频</span><span><b>' + st.total + '</b>个知识点</span><span>已掌握 <b>' + st.done + '</b> / ' + st.total + '</span><span>进度 <b>' + pct + '%</b></span></div>' +
+  '</div>';
+
+  // 知识脉络
+  html += '<div class="tree"><div class="tree-title"><h3>本章知识脉络</h3><span>点击任一节点跳到对应讲解</span></div><div class="tree-grid">';
+  ch.sections.forEach(sec => {
+    const head = (sec.board && !sec.title.startsWith('【黑板】')) ? '【黑板】' : '';
+    html += '<div class="tree-node" onclick="jumpSec(\'' + ch.id + '\',\'' + sec.id + '\')"><b>' + es(head + sec.title) + '</b><span>' + sec.kps.length + ' 个知识点 · ' + es(sec.kps.slice(0, 3).map(k => plain(k.t)).join(' / ')) + (sec.kps.length > 3 ? ' …' : '') + '</span></div>';
+  });
+  html += '</div></div>';
+
+  html += '<div class="sec-tools"><h2>逐讲知识点</h2><div class="tools">' +
+    '<button class="tool-btn" onclick="toggleAll(true)">全部展开</button>' +
+    '<button class="tool-btn" onclick="toggleAll(false)">全部收起</button>' +
+    '<button class="tool-btn" id="btnMastered" onclick="toggleMasteredFilter()">隐藏已掌握</button>' +
+  '</div></div>';
+
+  ch.sections.forEach(sec => { html += secHTML(ch, sec); });
+  html += '<div class="footer">对应视频：宋浩老师《高等数学》全程教学视频 2.0 版 · <a href="https://www.bilibili.com/video/BV1CAxaeHEeH/?p=' + ch.sections[0].p + '" target="_blank" rel="noopener">从本讲第一集开始看 ↗</a></div>';
+
+  document.getElementById('main').innerHTML = html;
+  document.getElementById('btnMastered') && document.getElementById('btnMastered').classList.toggle('on', document.documentElement.classList.contains('hide-mastered'));
+  renderMath(document.getElementById('main'));
+
+  if (focusKp) {
+    const kpEl = document.getElementById('kp-' + focusKp);
+    if (kpEl) {
+      const d = kpEl.closest('details'); if (d) d.open = true;
+      setTimeout(() => {
+        kpEl.scrollIntoView({behavior:'smooth', block:'center'});
+        kpEl.classList.add('flash');
+        setTimeout(() => kpEl.classList.remove('flash'), 2300);
+      }, 60);
+    }
+  }
+  // 记录展开状态
+  document.querySelectorAll('details.sec').forEach(d => {
+    d.addEventListener('toggle', () => {
+      OPEN_STATE[ch.id] = OPEN_STATE[ch.id] || {};
+      OPEN_STATE[ch.id][d.dataset.sec] = d.open;
+    });
+  });
+}
+function jumpSec(chId, secId){
+  const d = document.querySelector('details.sec[data-sec="' + secId + '"]');
+  if (d) { d.open = true; d.scrollIntoView({behavior:'smooth', block:'start'}); }
+}
+function toggleAll(open){
+  document.querySelectorAll('details.sec').forEach(d => { d.open = open; });
+}
+function toggleMasteredFilter(){
+  document.documentElement.classList.toggle('hide-mastered');
+  const b = document.getElementById('btnMastered');
+  if (b) b.classList.toggle('on', document.documentElement.classList.contains('hide-mastered'));
+}
+
+/* 掌握状态切换（事件委托） */
+document.getElementById('main').addEventListener('change', e => {
+  const cb = e.target.closest('input[data-kp]');
+  if (!cb) return;
+  const id = cb.dataset.kp;
+  if (cb.checked) progress.add(id); else progress.delete(id);
+  store.set('shgs-progress-v1', [...progress]);
+  const card = cb.closest('.kp');
+  card.classList.toggle('mastered', cb.checked);
+  cb.closest('.master').classList.toggle('on', cb.checked);
+  // 更新该讲进度
+  const secEl = cb.closest('details.sec');
+  if (secEl) {
+    const secId = secEl.dataset.sec;
+    const item = FLAT.find(x => x.id === id);
+    const sec = item.sec;
+    const done = sec.kps.filter(k => progress.has(k._id)).length;
+    const el = secEl.querySelector('[data-secprog]');
+    if (el) el.innerHTML = '<b>' + done + '</b>/' + sec.kps.length;
+  }
+  // 更新侧栏和顶部
+  const r = parseHash(); renderSidebar(r); updateTop();
+  // 更新章节头部统计（如果存在）
+  if (r.view === 'ch' || r.view === 'kp') {
+    const ch = CHMAP[r.ch || (FLAT.find(x => x.id === r.id) || {})._ch];
+    if (ch) {
+      const st = chStats(ch);
+      const stats = document.querySelectorAll('.ch-stats b');
+      if (stats.length >= 4) {
+        stats[2].textContent = st.done;
+        stats[3].textContent = Math.round(st.done / st.total * 100) + '%';
+      }
+      // 若隐藏已掌握开启，勾选后该卡应隐藏
+      if (document.documentElement.classList.contains('hide-mastered') && cb.checked) {
+        card.style.display = 'none';
+      }
+    }
+  }
+});
+
+/* ===================== 公式手册 ===================== */
+function renderFormulas(){
+  let html = '<div class="fm-head"><h1>公式速查手册</h1><p>全站知识点中的核心公式，按章节汇总，适合考前快速过一遍；点击公式标题可跳到对应知识点。</p></div>';
+  DATA.chapters.forEach(ch => {
+    const rows = [];
+    ch.sections.forEach(sec => sec.kps.forEach(kp => {
+      if (kp.f) rows.push('<div class="frow"><div class="fmeta"><a href="#/kp/' + kp._id + '">' + es(kp.t) + '</a><span>' + es((sec.board ? '黑板 · ' : 'P' + sec.p + ' · ') + sec.title) + '</span></div><div class="fmath">\\[' + es(kp.f) + '\\]</div></div>');
+    }));
+    if (!rows.length) return;
+    html += '<details class="fm-ch" open><summary>' + es(ch.no + ' ' + ch.name) + '<span>' + rows.length + ' 条公式</span></summary><div class="fm-list">' + rows.join('') + '</div></details>';
+  });
+  document.getElementById('main').innerHTML = html;
+  renderMath(document.getElementById('main'));
+}
+
+/* ===================== 搜索 ===================== */
+const searchInput = document.getElementById('search');
+const searchResults = document.getElementById('searchResults');
+let searchTimer = null;
+function doSearch(q){
+  q = q.trim().toLowerCase();
+  if (!q) { searchResults.classList.remove('open'); searchResults.innerHTML = ''; return; }
+  const terms = q.split(/\s+/).filter(Boolean);
+  const hits = [];
+  for (const item of FLAT) {
+    const kp = item.kp;
+    const hay = (kp.t + ' ' + kp.core + ' ' + (kp.tip || '') + ' ' + (kp.ex || '') + ' ' + item.sec.title + ' ' + item.ch.name).toLowerCase();
+    if (terms.every(t => hay.includes(t))) {
+      let score = 0;
+      if (kp.t.toLowerCase().includes(q)) score += 10;
+      if (terms.every(t => kp.t.toLowerCase().includes(t))) score += 5;
+      if (terms.every(t => (kp.tip || '').toLowerCase().includes(t))) score += 2;
+      hits.push({ item, score });
+    }
+  }
+  hits.sort((a, b) => b.score - a.score);
+  if (!hits.length) { searchResults.innerHTML = '<div class="sr-empty">没有找到相关知识点，换个关键词试试</div>'; searchResults.classList.add('open'); return; }
+  searchResults.innerHTML = hits.slice(0, 24).map((h, i) => {
+    const { item } = h;
+    const sub = item.ch.no + ' ' + item.ch.name + ' · ' + (item.sec.board ? '黑板 ' : 'P' + item.sec.p + ' ') + item.sec.title;
+    return '<div class="sr-item" data-idx="' + i + '" data-kp="' + item.id + '"><div class="sr-path">' + es(sub) + '</div><div class="sr-title">' + es(item.kp.t) + '</div><div class="sr-snip">' + es(plain(item.kp.core).slice(0, 90)) + '</div></div>';
+  }).join('');
+  searchResults.classList.add('open');
+  searchResults.querySelectorAll('.sr-item').forEach(el => {
+    el.addEventListener('click', () => {
+      const id = el.dataset.kp;
+      searchResults.classList.remove('open');
+      searchInput.value = '';
+      go('#/kp/' + id);
+    });
+  });
+}
+searchInput.addEventListener('input', () => { clearTimeout(searchTimer); searchTimer = setTimeout(() => doSearch(searchInput.value), 120); });
+searchInput.addEventListener('focus', () => { if (searchInput.value.trim()) doSearch(searchInput.value); });
+searchInput.addEventListener('keydown', e => {
+  if (e.key === 'Enter') { const first = searchResults.querySelector('.sr-item'); if (first) first.click(); }
+  if (e.key === 'Escape') { searchResults.classList.remove('open'); searchInput.blur(); }
+});
+document.addEventListener('click', e => { if (!e.target.closest('.searchwrap')) searchResults.classList.remove('open'); });
+document.addEventListener('keydown', e => {
+  if (e.key === '/' && document.activeElement !== searchInput && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); searchInput.focus(); }
+});
+
+/* ===================== 随机抽查 ===================== */
+let quizItem = null;
+function openQuiz(){
+  document.getElementById('quizMask').classList.add('open');
+  nextQuiz();
+}
+function closeQuiz(){ document.getElementById('quizMask').classList.remove('open'); }
+function nextQuiz(){
+  let pool = FLAT.filter(x => !progress.has(x.id));
+  if (!pool.length) pool = FLAT;
+  quizItem = pool[Math.floor(Math.random() * pool.length)];
+  document.getElementById('quizTitle').textContent = quizItem.kp.t;
+  document.getElementById('quizPath').textContent = quizItem.ch.no + ' ' + quizItem.ch.name + ' · ' + (quizItem.sec.board ? '黑板 ' : 'P' + quizItem.sec.p + ' ') + quizItem.sec.title;
+  document.getElementById('quizAnswer').innerHTML = paras(quizItem.kp.core) + (quizItem.kp.f ? '<div class="fmath">\\[' + es(quizItem.kp.f) + '\\]</div>' : '') + (quizItem.kp.tip ? '<p><b>易错 · 方法：</b>' + es(quizItem.kp.tip) + '</p>' : '');
+  document.getElementById('quizAnswer').classList.remove('show');
+  renderMath(document.getElementById('quizAnswer'));
+  const acts = document.getElementById('quizActions');
+  acts.innerHTML = '<button class="btn btn-green" onclick="revealQuiz()">显示答案</button>' +
+    '<button class="btn btn-soft" onclick="nextQuiz()">换一题</button>' +
+    '<button class="btn btn-soft" onclick="go(\'#/kp/' + quizItem.id + '\');closeQuiz()">去知识点页面 ↗</button>';
+}
+function revealQuiz(){
+  document.getElementById('quizAnswer').classList.add('show');
+  if (quizItem) {
+    const acts = document.getElementById('quizActions');
+    acts.innerHTML = '<button class="btn btn-green" onclick="markQuiz(true)">✓ 我记住了</button>' +
+      '<button class="btn btn-soft" onclick="markQuiz(false)">再复习一下</button>' +
+      '<button class="btn btn-soft" onclick="nextQuiz()">换一题</button>';
+  }
+}
+function markQuiz(ok){
+  if (quizItem && ok) {
+    progress.add(quizItem.id);
+    store.set('shgs-progress-v1', [...progress]);
+    renderSidebar(parseHash()); updateTop();
+  }
+  nextQuiz();
+}
+document.getElementById('quizMask').addEventListener('click', e => { if (e.target.id === 'quizMask') closeQuiz(); });
+
+
+/* ===================== 习题练习 ===================== */
+const PRACTICE = DATA.practice || [];
+const PQ = {}, QNUM = {};
+PRACTICE.forEach((q, i) => { PQ[q.id] = q; QNUM[q.id] = i + 1; });
+const PR_KEY = 'shgs-practice-v1';
+let prRec = store.get(PR_KEY, {});
+if (!prRec || typeof prRec !== 'object' || Array.isArray(prRec)) prRec = {};
+let prCh = 'all', prOnlyNew = false, prOnlyWrong = false;
+function prStat(){
+  let done = 0, ok = 0;
+  PRACTICE.forEach(q => { const r = prRec[q.id]; if (r) { done++; if (r.ok) ok++; } });
+  return { done, ok, total: PRACTICE.length, rate: done ? Math.round(ok / done * 100) : 0 };
+}
+function qBody(q, rec){
+  if (q.type === 'choice') {
+    return '<div class="q-opts">' + q.opts.map((o, i) => {
+      let c = 'q-opt';
+      if (rec) { if (i === q.a) c += ' right'; if (rec.pick === i && !rec.ok) c += ' wrong'; }
+      return '<button class="' + c + '" data-i="' + i + '"><b>' + 'ABCD'[i] + '</b><span>' + es(o) + '</span></button>';
+    }).join('') + '</div>';
+  }
+  return '<div class="q-fill"><input class="q-input" type="text" placeholder="在草稿纸 / 此处作答，写完点下方对答案" autocomplete="off"><div class="q-actions"><button class="q-reveal btn btn-green">查看答案与解析</button></div></div>';
+}
+function qCardHTML(q, n){
+  const rec = prRec[q.id];
+  const ch = CHMAP[q.ch];
+  const typeName = q.type === 'choice' ? '选择题' : (q.type === 'fill' ? '填空题' : '计算题');
+  const cls = 'q-card' + (rec ? (rec.ok ? ' done-ok' : ' done-bad') : '');
+  const mark = rec ? (rec.ok ? '<span class="q-mark ok">✓ 答对</span>' : '<span class="q-mark bad">✗ 答错</span>') : '';
+  const ansTxt = q.type === 'choice' ? ('ABCD'[q.a] + '. ' + q.opts[q.a]) : q.a;
+  const sol = '<div class="q-sol' + (rec ? ' show' : '') + '">' +
+    '<div class="q-ans"><b>答案</b>' + es(ansTxt) + '</div>' +
+    '<div class="q-exp"><b>解析</b>' + es(q.sol || '') + '</div>' +
+    '<div class="q-self"><span class="q-self-tip">' + (q.type === 'choice' ? '误点了？可在这里改判：' : '对照答案自评：') + '</span>' +
+      '<button class="q-selfbtn ok' + (rec && rec.ok ? ' on' : '') + '" data-ok="1">✓ 我答对了</button>' +
+      '<button class="q-selfbtn bad' + (rec && !rec.ok ? ' on' : '') + '" data-ok="0">✗ 答错了</button>' +
+    '</div></div>';
+  return '<article class="' + cls + '" id="q-' + q.id + '" data-qid="' + q.id + '">' +
+    '<div class="q-top"><span class="q-no">' + String(n).padStart(2, '0') + '</span><span class="q-type">' + typeName + '</span><span class="q-ch">' + es((ch ? ch.no + ' · ' : '') + ch.name) + '</span>' + mark + '</div>' +
+    '<div class="q-stem">' + es(q.q) + '</div>' + qBody(q, rec) + sol + '</article>';
+}
+function prHeadStats(){
+  const st = prStat();
+  return '<span><b>' + st.total + '</b>道题</span><span>已做 <b>' + st.done + '</b></span><span>答对 <b>' + st.ok + '</b></span><span>正确率 <b>' + st.rate + '%</b></span>';
+}
+function refreshPrStats(){
+  const box = document.querySelector('.pr-head .ch-stats'); if (!box) return;
+  box.innerHTML = prHeadStats();
+  const bar = document.querySelector('.pr-progress i'); const st = prStat();
+  if (bar) bar.style.width = (st.total ? Math.round(st.done / st.total * 100) : 0) + '%';
+}
+function refreshCard(qid){
+  const el = document.getElementById('q-' + qid); if (!el) return;
+  el.outerHTML = qCardHTML(PQ[qid], QNUM[qid]);
+  const ne = document.getElementById('q-' + qid);
+  if (ne) renderMath(ne);
+}
+function renderPractice(){
+  const st = prStat();
+  let html = '<div class="pr-head"><div class="ch-no">PRACTICE · 实战演练</div><h1>习题练习</h1>' +
+    '<p>每章 8 题，覆盖选择、填空与计算：选择题点选项立即判对错，其余题目对完答案后自评；每道题都带完整解析，记录保存在本机浏览器。</p>' +
+    '<div class="ch-stats">' + prHeadStats() + '</div>' +
+    '<div class="pr-progress"><i style="width:' + (st.total ? Math.round(st.done / st.total * 100) : 0) + '%"></i></div></div>';
+  html += '<div class="pr-filters"><button class="pr-chip' + (prCh === 'all' ? ' on' : '') + '" data-ch="all">全部</button>';
+  DATA.chapters.forEach(ch => { html += '<button class="pr-chip' + (prCh === ch.id ? ' on' : '') + '" data-ch="' + ch.id + '">' + es(ch.no) + '</button>'; });
+  html += '</div>';
+  html += '<div class="sec-tools"><h2>题目列表</h2><div class="tools">' +
+    '<button class="tool-btn' + (prOnlyNew ? ' on' : '') + '" data-act="new">只看未做</button>' +
+    '<button class="tool-btn' + (prOnlyWrong ? ' on' : '') + '" data-act="wrong">只看错题</button>' +
+    '<button class="tool-btn" data-act="reset">清空记录</button></div></div>';
+  const list = PRACTICE.filter(q => prCh === 'all' || q.ch === prCh)
+    .filter(q => !prOnlyNew || !prRec[q.id])
+    .filter(q => !prOnlyWrong || (prRec[q.id] && !prRec[q.id].ok));
+  html += '<div class="q-list">';
+  if (!list.length) {
+    html += '<div class="pr-empty">' + (prOnlyWrong ? '这里还没有错题——先去做题吧。' : '没有符合筛选条件的题目，试试切换章节或关闭筛选。') + '</div>';
+  } else {
+    list.forEach(q => { html += qCardHTML(q, QNUM[q.id]); });
+  }
+  html += '</div>';
+  document.getElementById('main').innerHTML = html;
+  renderMath(document.getElementById('main'));
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+document.getElementById('main').addEventListener('click', e => {
+  const chip = e.target.closest('.pr-chip');
+  if (chip) { prCh = chip.dataset.ch; renderPractice(); return; }
+  const act = e.target.closest('[data-act]');
+  if (act && act.closest('.sec-tools')) {
+    const a = act.dataset.act;
+    if (a === 'new') prOnlyNew = !prOnlyNew;
+    else if (a === 'wrong') prOnlyWrong = !prOnlyWrong;
+    else if (a === 'reset') {
+      if (!Object.keys(prRec).length) return;
+      if (!window.confirm('确定清空全部习题记录吗？')) return;
+      prRec = {}; store.set(PR_KEY, prRec);
+    }
+    renderPractice(); return;
+  }
+  const card = e.target.closest('.q-card'); if (!card) return;
+  const qid = card.dataset.qid, q = PQ[qid]; if (!q) return;
+  const opt = e.target.closest('.q-opt');
+  if (opt) {
+    const cur = prRec[qid];
+    if (cur && cur.pick != null) return;
+    const pick = parseInt(opt.dataset.i, 10);
+    prRec[qid] = { ok: pick === q.a, pick };
+    store.set(PR_KEY, prRec); refreshCard(qid); refreshPrStats(); return;
+  }
+  const rev = e.target.closest('.q-reveal');
+  if (rev) {
+    const sol = card.querySelector('.q-sol');
+    if (sol) sol.classList.add('show');
+    const acts = rev.closest('.q-actions'); if (acts) acts.style.display = 'none';
+    return;
+  }
+  const self = e.target.closest('.q-selfbtn');
+  if (self) {
+    const ok = self.dataset.ok === '1';
+    prRec[qid] = Object.assign({}, prRec[qid] || {}, { ok });
+    store.set(PR_KEY, prRec); refreshCard(qid); refreshPrStats();
+  }
+});
+
+/* ===================== 启动 ===================== */
+window.addEventListener('DOMContentLoaded', () => { route(); });
+if (document.readyState !== 'loading') route();
+</script>
+</body>
+</html>
